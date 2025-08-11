@@ -1,0 +1,32 @@
+# local.conf (example)
+#
+# Copy this file to:
+#   ~/.config/tmux/local.conf
+# and tweak as needed. It is auto-sourced by tmux.conf if present.
+
+# --- Prefix override ---
+# Change prefix from C-z to C-a (popular alternative)
+# set -g prefix C-a
+# unbind C-z
+# bind C-a send-prefix
+
+# --- Mouse preference ---
+# Disable mouse interactions
+# set -g mouse off
+
+# --- Clipboard command overrides ---
+# The main config uses xsel -bi for Linux/X11. Examples for other environments:
+# macOS (pbcopy):
+# bind -T copy-mode-vi y send-keys -X copy-pipe-and-cancel "pbcopy"
+# Wayland (wl-copy):
+# bind -T copy-mode-vi y send-keys -X copy-pipe-and-cancel "wl-copy"
+# WSL / Windows clip.exe:
+# bind -T copy-mode-vi y send-keys -X copy-pipe-and-cancel "clip.exe"
+
+# --- Status line alternatives ---
+# If tmux-mem-cpu-load is not installed, use a simpler right status:
+# set -g status-right "#(date '+%Y-%m-%d %H:%M') "
+
+# Show current git repo or path at left (example tweak)
+# set -g status-left "#[fg=colour255,bg=colour241,bold] #S  #{pane_current_path} #[fg=colour241,bg=colour236,nobold]"
+

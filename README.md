@@ -20,3 +20,11 @@ This repository contains a tmux configuration optimized for the XDG path `~/.con
 ## Notes
 - The `plugins/` directory is intentionally ignored by git (see `.gitignore`).
 - Clipboard integration uses `xsel` on Linux for copy-mode; adjust in `tmux.conf` or `local.conf` if needed.
+
+## Local Overrides
+- Copy `local.conf.example` to `~/.config/tmux/local.conf` and edit.
+- Common tweaks:
+  - Change prefix to `C-a`.
+  - Switch clipboard command (`pbcopy`, `wl-copy`, or `clip.exe`).
+  - Use a simpler `status-right` if `tmux-mem-cpu-load` isn’t installed.
+- Reload after changes: `tmux source-file ~/.config/tmux/tmux.conf`.
