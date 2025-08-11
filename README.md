@@ -1,0 +1,22 @@
+# tmux config (XDG)
+
+This repository contains a tmux configuration optimized for the XDG path `~/.config/tmux`. Plugins are not committed; they are installed on demand via TPM (tmux plugin manager). The setup provides sane defaults, vi-style copy-mode, a powerline-style status line with CPU/memory/load, and sensible keybindings (prefix is `C-z`).
+
+## How to Use
+- Reload config after edits: `tmux source-file ~/.config/tmux/tmux.conf`
+- Install/update plugins in tmux: press `prefix`+`I` to install, `prefix`+`U` to update. Alternatively: `~/.config/tmux/plugins/tpm/bin/install_plugins`.
+- Optional overrides: create `~/.config/tmux/local.conf` for machine-specific tweaks; it is auto-sourced if present.
+
+## Initial Setup
+1) Ensure tmux is installed and this repo lives at `~/.config/tmux`.
+2) Install TPM (plugin manager):
+   ```bash
+   git clone https://github.com/tmux-plugins/tpm "${XDG_CONFIG_HOME:-$HOME/.config}/tmux/plugins/tpm"
+   ```
+3) Start tmux (`tmux`) and press `C-z` then `I` (capital i) to install plugins (`tmux-sensible`, `tmux-mem-cpu-load`).
+4) If you use the powerline separators in the status line, install a Nerd Font or equivalent so glyphs render correctly.
+5) Reload to confirm: `tmux source-file ~/.config/tmux/tmux.conf`. You should see the updated status and keybindings.
+
+## Notes
+- The `plugins/` directory is intentionally ignored by git (see `.gitignore`).
+- Clipboard integration uses `xsel` on Linux for copy-mode; adjust in `tmux.conf` or `local.conf` if needed.
