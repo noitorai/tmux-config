@@ -28,3 +28,14 @@ This repository contains a tmux configuration optimized for the XDG path `~/.con
   - Switch clipboard command (`pbcopy`, `wl-copy`, or `clip.exe`).
   - Use a simpler `status-right` if `tmux-mem-cpu-load` isn’t installed.
 - Reload after changes: `tmux source-file ~/.config/tmux/tmux.conf`.
+
+## Ubuntu 24.04 Bootstrap
+- Requires packages for building `tmux-mem-cpu-load`: `build-essential` (g++/make) and `cmake`. Also installs `tmux`, `git`, and `xsel`.
+- One-liner to bootstrap:
+  ```bash
+  bash "${XDG_CONFIG_HOME:-$HOME/.config}/tmux/scripts/bootstrap.sh"
+  ```
+- What it does:
+  - Runs `sudo apt-get update` and installs: `tmux git xsel build-essential cmake`.
+  - Clones TPM to `~/.config/tmux/plugins/tpm` if missing.
+  - Starts a temporary tmux server, installs and updates plugins, then shuts down.
