@@ -39,3 +39,13 @@ This repository contains a tmux configuration optimized for the XDG path `~/.con
   - Runs `sudo apt-get update` and installs: `tmux git xsel build-essential cmake`.
   - Clones TPM to `~/.config/tmux/plugins/tpm` if missing.
   - Starts a temporary tmux server, installs and updates plugins, then shuts down.
+
+### Optional: Install HackGen NF (Nerd Font)
+- Install the Nerd Font used by the status line glyphs:
+  ```bash
+  bash "${XDG_CONFIG_HOME:-$HOME/.config}/tmux/scripts/bootstrap.sh" --install-hackgen
+  ```
+- Options:
+  - `--hackgen-variant=HackGen_NF` (default) or `HackGen35_NF`.
+  - `--hackgen-version=vX.Y.Z` to pin a specific release; otherwise the latest is used.
+- After install, set your terminal font to “HackGen NF”.
